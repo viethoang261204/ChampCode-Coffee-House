@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>ChampCode Coffee House</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="text/javascript">
+        function coffee1(){ changeValue("firstValue", 1, 5); }
+        function coffee2(){ changeValue("secondValue", 1, 5); }
+        function coffee3(){ changeValue("thirdValue", 1, 5); }
+        function coffee4(){ changeValue("fourthValue", 1, 5); }
+        function remove1(){ changeValue("firstValue", -1, 0); }
+        function remove2(){ changeValue("secondValue", -1, 0); }
+        function remove3(){ changeValue("thirdValue", -1, 0); }
+        function remove4(){ changeValue("fourthValue", -1, 0); }
+        function changeValue(id, amount, limit){
+            var item = document.getElementById(id);
+            var current = parseInt(item.innerHTML);
+            if(amount > 0 && current < limit){
+                item.innerHTML = current + amount;
+            }
+            else if(amount < 0 && current > limit){
+                item.innerHTML = current + amount;
+            }
+        }
+        function purchase(){
+            var fi = parseInt(document.getElementById("firstValue").innerHTML);
+            var se = parseInt(document.getElementById("secondValue").innerHTML);
+            var th = parseInt(document.getElementById("thirdValue").innerHTML);
+            var fo = parseInt(document.getElementById("fourthValue").innerHTML);
+            if(fi == 0 && se == 0 && th == 0 && fo == 0){
+                alert("Hey you didn't add anything to cart!");
+                return;
+            }
+            var total = (fi * 5.99) + (se * 3.99) + (th * 2.99) + (fo * 7.99);
+            total = Math.round(total * 100) / 100;
+            alert("Your total will be: $" + total);
+            alert("Please make payment at the counter!");
+            document.getElementById("firstValue").innerHTML = 0;
+            document.getElementById("secondValue").innerHTML = 0;
+            document.getElementById("thirdValue").innerHTML = 0;
+            document.getElementById("fourthValue").innerHTML = 0;
+        }
+    </script>
+</head>
+
+<body>
+<header>
+    <h1>ChampCode Coffee House</h1>
+    <p class="tagline">Famous Coffees</p>
+</header>
+
+<nav class="main-nav">
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a class="active" href="menu.html">Menu</a></li>
+        <li><a href="rewards.html">Rewards</a></li>
+        <li><a href="members.html">MEMBERS</a></li>
+        <li><a href="download.html">DOWNLOAD APP</a></li>
+        <li><a href="about.html">About</a></li>
+    </ul>
+</nav>
+
+<section class="page-hero">
+    <h2>ChampCode Coffee House's Famous Coffees</h2>
+    <p>Max 5 cups each because too many people want to try!</p>
+</section>
+
+<div class="container">
+    <!-- Coffee 1 -->
+    <div class="image">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQY0P0cu_u94QjFc6jAIZEIILj2XZpUDMKO9g&s">
+        <h3>Rainbow Banana</h3>
+        <h3>$5.99</h3>
+        <button onclick="coffee1()">ADD TO CART</button>
+        <button onclick="remove1()">REMOVE</button>
+        <br><br>
+        <b id="firstValue">0</b>
+    </div>
+    <!-- Coffee 2 -->
+    <div class="image">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuf4i-N-MwH14wFRIw-e5zEKluWSn13Nqrvw&s">
+        <h3>Golden Apple</h3>
+        <h3>$3.99</h3>
+        <button onclick="coffee2()">ADD TO CART</button>
+        <button onclick="remove2()">REMOVE</button>
+        <br><br>
+        <b id="secondValue">0</b>
+    </div>
+    <!-- Coffee 3 -->
+    <div class="image">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSD6MRJdWBoj2Ap9bRIIrzyY8cGBMEVSyxmvw&s">
+        <h3>Golden Carrot</h3>
+        <h3>$2.99</h3>
+        <button onclick="coffee3()">ADD TO CART</button>
+        <button onclick="remove3()">REMOVE</button>
+        <br><br>
+        <b id="thirdValue">0</b>
+    </div>
+    <!-- Coffee 4 -->
+    <div class="image">
+        <img src="https://i.guim.co.uk/img/media/dc7f702e51d995dbde5201d3842d675323c145d0/0_24_1000_600/master/1000.jpg?width=1200&height=900&quality=85&auto=format&fit=crop&s=ebee33f7af0faf99181e590f58822e1c">
+        <h3>Big Watermelon</h3>
+        <h3>$7.99</h3>
+        <button onclick="coffee4()">ADD TO CART</button>
+        <button onclick="remove4()">REMOVE</button>
+        <br><br>
+        <b id="fourthValue">0</b>
+    </div>
+</div>
+<div class="purchase">
+    <button onclick="purchase()">BUY!!!</button>
+</div>
+<footer>
+    <p>Copyright © 2020 ChampCode Coffee House</p>
+    <a href="mailto:admin@champcodeacademy.com">admin@champcodeacademy.com</a>
+    <a href="about.html">About Us</a>
+</footer>
+
+</body>
+</html>
